@@ -1,0 +1,35 @@
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  padding: 32px;
+  justify-items: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(60,60,120,0.08);
+  /* Add jigsaw pattern effect */
+  position: relative;
+}
+.galleryGrid::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('/jigsaw-bg.png');
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+}
+.galleryMessage {
+  text-align: center;
+  font-size: 1.3rem;
+  color: #c00;
+  margin: 48px 0;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .galleryGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px;
+  }
+}
